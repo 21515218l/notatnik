@@ -20,23 +20,32 @@ public partial class MainWindow : Window
 
     private void LoadNotes()
     {
-        if (File.Exists(_filePath))
+        _entries.Clear();
+        if (!File.Exists(_filePath))
         {
-            string raw = File.ReadAllText(_filePath, Encoding.UTF8);
-            var blocks = raw.Split("\n\n", StringSplitOptions.RemoveEmptyEntries);
-            _entries.Clear();
-            foreach (var block in blocks)
-            {
-                _entries.Add(block.Trim());
-            }
-            NotesList.ItemsSource = _entries.ToArray();
+            return;
         }
+
+        string raw = File.ReadAllText(_filePath, Encoding.UTF8).Replace("\r\n", "\n").Trim();
+        if (string.IsNullOrEmpty(raw))
+        {
+            return;
+        }
+
+        string[] parts = raw.Split("\n\n## ", StringSplitOptions.RemoveEmptyEntries);
+        for (int i = 0; i < parts.Length; i++)
+        {
+            string entry = i == 0 ? parts[i].Trim() : "## " + parts[i].Trim();
+            _entries.Add(entry);
+        }
+
+        NotesList.ItemsSource = _entries.ToArray();
     }
 
     private void OnSaveClick(object? sender, RoutedEventArgs e)
     {
         string title = TitleBox.Text?.Trim() ?? "";
-        string body = BodyBox.Text?.Trim() ?? "";
+        string body = (BodyBox.Text ?? "").Replace("\r\n", "\n").Trim();
         if (string.IsNullOrEmpty(title) && string.IsNullOrEmpty(body))
         {
             return;
