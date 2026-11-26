@@ -26,17 +26,25 @@ public partial class MainWindow : Window
             return;
         }
 
-        string raw = File.ReadAllText(_filePath, Encoding.UTF8).Replace("\r\n", "\n").Trim();
-        if (string.IsNullOrEmpty(raw))
+        string[] lines = File.ReadAllLines(_filePath, Encoding.UTF8);
+        var current = new List<string>();
+        foreach (string line in lines)
         {
-            return;
+            if (line.StartsWith("## ") && current.Count > 0)
+            {
+                _entries.Add(string.Join("\n", current).TrimEnd());
+                current.Clear();
+            }
+
+            if (current.Count > 0 || !string.IsNullOrWhiteSpace(line))
+            {
+                current.Add(line);
+            }
         }
 
-        string[] parts = raw.Split("\n\n## ", StringSplitOptions.RemoveEmptyEntries);
-        for (int i = 0; i < parts.Length; i++)
+        if (current.Count > 0)
         {
-            string entry = i == 0 ? parts[i].Trim() : "## " + parts[i].Trim();
-            _entries.Add(entry);
+            _entries.Add(string.Join("\n", current).TrimEnd());
         }
 
         NotesList.ItemsSource = _entries.ToArray();
@@ -51,12 +59,23 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (string.IsNullOrEmpty(title))
+        {
+            title = "Bez tytułu";
+        }
+
+        LoadNotes();
         string timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
-        string entry = $"## {timestamp} — {title}\n{body}";
+        string entry = string.IsNullOrEmpty(body)
+            ? $"## {timestamp} — {title}"
+            : $"## {timestamp} — {title}\n{body}";
+
         _entries.Insert(0, entry);
 
+        string path = _filePath;
         string content = string.Join("\n\n", _entries) + "\n";
-        File.WriteAllText(_filePath, content, new UTF8Encoding(false));
+        File.WriteAllText(path, content, new UTF8Encoding(false));
+
         NotesList.ItemsSource = _entries.ToArray();
         TitleBox.Text = "";
         BodyBox.Text = "";
