@@ -2,11 +2,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="520"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="540"
         x:Class="notatnik.MainWindow"
-        Title="Notatnik"
+        Title="Notatnik — Zadanie 3.2"
         Width="520"
-        Height="520"
+        Height="540"
         WindowStartupLocation="CenterScreen">
     <StackPanel Spacing="10" Margin="20">
         <TextBlock Text="Tytuł:" />
@@ -14,6 +14,7 @@
         <TextBlock Text="Treść:" />
         <TextBox Name="BodyBox" AcceptsReturn="True" Height="110" PlaceholderText="Wpisz treść notatki..." />
         <Button Name="SaveButton" Content="Zapisz" Click="OnSaveClick" />
+        <TextBlock Name="StatusText" />
         <TextBlock Text="Zapisane notatki:" />
         <ListBox Name="NotesList" Height="180" />
     </StackPanel>

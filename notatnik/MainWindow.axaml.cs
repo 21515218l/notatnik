@@ -74,10 +74,18 @@ public partial class MainWindow : Window
 
         string path = _filePath;
         string content = string.Join("\n\n", _entries) + "\n";
-        File.WriteAllText(path, content, new UTF8Encoding(false));
 
-        NotesList.ItemsSource = _entries.ToArray();
-        TitleBox.Text = "";
-        BodyBox.Text = "";
+        try
+        {
+            File.WriteAllText(path, content, new UTF8Encoding(false));
+            StatusText.Text = "Zapisano";
+            NotesList.ItemsSource = _entries.ToArray();
+            TitleBox.Text = "";
+            BodyBox.Text = "";
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text = $"Nie udało się zapisać: {ex.Message}";
+        }
     }
 }
