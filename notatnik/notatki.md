@@ -1,4 +1,10 @@
-﻿## 2026-11-26 10:12 — Piąta notatka kontrolna
+## 2026-11-26 10:02 — lubie robic fajne notatki
+super
+
+## 2026-11-26 10:02 — notatnik
+fajna notatka
+
+## 2026-11-26 10:12 — Piąta notatka kontrolna
 Sprawdzenie, czy po piątym zapisie wszystkie wpisy zostają w pliku i najnowszy jest pierwszy.
 
 ## 2026-11-26 10:11 — Ćwiczenie — myślnik i polskie znaki (ąęćłńóśźż)
